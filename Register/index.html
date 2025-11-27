@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tetris Login Form</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            overflow: hidden;
+            background: #000;
+        }
+
+        #canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        .container {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .login-box {
+            background: rgba(40, 40, 40, 0.95);
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.5);
+            width: 100%;
+            max-width: 400px;
+            backdrop-filter: blur(10px);
+            transition: all 0.4s ease;
+        }
+
+        .login-box:hover {
+            box-shadow: 0 0 40px rgba(154, 255, 0, 0.6), 0 0 80px rgba(154, 255, 0, 0.3);
+            transform: scale(1.05);
+        }
+
+        .login-box h2 {
+            color: #9aff00;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 28px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .input-group {
+            margin-bottom: 25px;
+        }
+
+        .input-group label {
+            display: block;
+            color: #fff;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 12px 15px;
+            background: rgba(60, 60, 60, 0.8);
+            border: 2px solid rgba(154, 255, 0, 0.3);
+            border-radius: 5px;
+            color: #fff;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+
+        .input-group input:focus {
+            outline: none;
+            border-color: #9aff00;
+            background: rgba(70, 70, 70, 0.9);
+        }
+
+        .forgot-password {
+            text-align: left;
+            margin-bottom: 20px;
+        }
+
+        .forgot-password a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 12px;
+            transition: color 0.3s;
+        }
+
+        .forgot-password a:hover {
+            color: #9aff00;
+        }
+
+        .register-link {
+            float: right;
+            color: #9aff00;
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: bold;
+            transition: opacity 0.3s;
+        }
+
+        .register-link:hover {
+            opacity: 0.8;
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 15px;
+            background: #9aff00;
+            border: none;
+            border-radius: 5px;
+            color: #000;
+            font-size: 16px;
+            font-weight: bold;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s;
+            letter-spacing: 1px;
+        }
+
+        .login-btn:hover {
+            background: #b5ff3d;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(154, 255, 0, 0.4);
+        }
+
+        .login-btn:active {
+            transform: translateY(0);
+        }
+
+        .tetris-piece {
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            background: #9aff00;
+            box-shadow: 0 0 10px rgba(154, 255, 0, 0.5);
+        }
+    </style>
+</head>
+<body>
+    <canvas id="canvas"></canvas>
+    
+    <div class="container">
+        <div class="login-box">
+            <h2>LOGIN FORM</h2>
+            <form>
+                <div class="input-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" placeholder="Enter your username">
+                </div>
+                <div class="input-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" placeholder="Enter your password">
+                </div>
+                <div class="forgot-password">
+                    <a href="#">I forgot my password</a>
+                    <a href="#" class="register-link">Register</a>
+                    <div style="clear: both;"></div>
+                </div>
+                <button type="submit" class="login-btn">START</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="index.js">
+    </script>
+</body>
+</html>
